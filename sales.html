@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Charts - lil.baobao</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">lil.<span>baobao</span></a>
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="business.html">Business Info</a></li>
+                <li><a href="content.html">Social Media</a></li>
+                <li><a href="sales.html" class="active">Sales & Charts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sales Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Weekly Sales & Charts</h1>
+            <p>Track our sales performance and forecasts</p>
+        </div>
+    </header>
+
+    <!-- Sales Section -->
+    <section class="sales-section">
+        <div class="container">
+            <!-- 3.0 Weekly Sales Achievement -->
+            <div class="sales-info">
+                <h2><i class="fas fa-chart-bar"></i> 3.0 Weekly Sales Achievement</h2>
+                <p class="section-description">Our sales performance over 14 weeks. You can edit the values in the JavaScript file (script.js) under the "salesData" array.</p>
+                
+                <!-- Sales Table -->
+                <div class="sales-table-container">
+                    <table class="sales-table">
+                        <thead>
+                            <tr>
+                                <th>Week</th>
+                                <th>Sales (RM)</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <!-- Table will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Sales Chart -->
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-line"></i> 4.0 Achievement of Sales Target</h3>
+                    <p>Weekly sales and forecast (forecast shown in pink)</p>
+                    <div class="chart-wrapper">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color actual-color"></div>
+                            <span>Actual Sales</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color forecast-color"></div>
+                            <span>Forecast</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summary Stats -->
+                <div class="stats-container">
+                    <h3>Sales Summary</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>Total Sales (14 Weeks)</h4>
+                            <p class="stat-value" id="totalSales">RM 0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Average Weekly Sales</h4>
+                            <p class="stat-value" id="avgSales">RM 0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Highest Sales Week</h4>
+                            <p class="stat-value" id="highestSales">Week 0: RM 0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Sales Growth</h4>
+                            <p class="stat-value" id="salesGrowth">0%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- How to Edit Instructions -->
+                <div class="edit-instructions">
+                    <h4><i class="fas fa-edit"></i> How to Edit Sales Data</h4>
+                    <p>To update the sales figures:</p>
+                    <ol>
+                        <li>Open the <strong>script.js</strong> file in a text editor</li>
+                        <li>Find the <strong>salesData</strong> array (around line 5)</li>
+                        <li>Update the values for each week (weeks 1-14)</li>
+                        <li>Save the file and refresh this page</li>
+                    </ol>
+                    <p>Example: <code>salesData = [120, 150, 180, ...]</code> where each number represents sales in RM for that week.</p>
+                </div>
+            </div>
+            
+            <!-- Back to Home Link -->
+            <div class="back-home">
+                <a href="index.html" class="btn btn-primary"><i class="fas fa-home"></i> Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">lil.<span>baobao</span></a>
+                    <p>Cute dumplings made with love & care</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="business.html">Business Info</a>
+                    <a href="content.html">Social Media</a>
+                    <a href="sales.html">Sales & Charts</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>Follow us on social media for updates!</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> lil.baobao Dumplings. All rights reserved.</p>
+                <p>SSM Registration: [Your SSM Registration Number Here]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
