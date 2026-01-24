@@ -167,6 +167,34 @@ a:hover {
     cursor: pointer;
 }
 
+/* Hero Image Styles */
+.hero-dumpling-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0);
+    transform: rotate(5deg);
+    animation: gentleFloat 4s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0) rotate(5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Update the existing hero-image styles */
+.hero-image {
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /* Hero Section */
 .hero {
     padding: 60px 0;
@@ -300,6 +328,13 @@ a:hover {
     font-size: 3rem;
     color: var(--accent-pink);
     margin-bottom: 20px;
+}
+
+.feature-img {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    color: var(--accent-pink);
 }
 
 .feature-card h3 {
@@ -784,6 +819,37 @@ a:hover {
     padding: 2px 6px;
     border-radius: 4px;
     font-family: monospace;
+}
+
+/* Product Gallery Styles */
+.product-gallery {
+    padding: 60px 0;
+    background-color: var(--white);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.gallery-item {
+    text-align: center;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
 }
 
 /* Responsive Styles */
